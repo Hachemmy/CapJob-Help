@@ -1,0 +1,22 @@
+# ============================================================
+# CapJob&Help — Configuration Apache
+# ============================================================
+
+# Désactive le listing des dossiers (sécurité).
+Options -Indexes
+
+# Page par défaut.
+DirectoryIndex index.php index.html
+
+# Bloque le téléchargement du fichier SQL (contient des données).
+<Files "database.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# En-têtes de sécurité.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>

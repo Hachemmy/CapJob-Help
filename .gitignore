@@ -1,0 +1,9 @@
+# Fichiers de log (runtime)
+logs/
+*.log
+
+# Dossier système macOS
+.DS_Store
+
+# Fichiers temporaires
+*.tmp
