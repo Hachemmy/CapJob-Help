@@ -7,3 +7,6 @@ logs/
 
 # Fichiers temporaires
 *.tmp
+
+# Config de production (contient les identifiants de la base de données)
+config/database.php

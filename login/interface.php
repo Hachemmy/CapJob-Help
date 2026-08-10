@@ -21,6 +21,7 @@ session_start_secure();
 
 <body>
   <script src="../js/theme.js"></script>
+  <script src="../js/voix.js"></script>
   <header>
     <div class="nom">
       <img src="img/logo.jpg" alt="Logo CapJob&Help">
@@ -58,10 +59,7 @@ session_start_secure();
   </div>
   <script>
     function lire() {
-      let synth = window.speechSynthesis;
-      let utterance = new SpeechSynthesisUtterance("Cette fonctionnalité permet de vous distinguer des autres. Soit vous êtes Un Client ou vous êtes une entreprise. Pour pouvoir continuer, appuyer la touche espace. Et pour revenir à la page précédente, maintenir sur la touche échappe.");
-      utterance.lang = "fr-FR";
-      synth.speak(utterance);
+      window.parlerTexte("Cette fonctionnalité permet de vous distinguer des autres. Soit vous êtes Un Client ou vous êtes une entreprise. Pour pouvoir continuer, appuyer la touche espace. Et pour revenir à la page précédente, maintenir sur la touche échappe.");
     }
     window.addEventListener('keydown', (event) => {
       if (event.keyCode === 32) {

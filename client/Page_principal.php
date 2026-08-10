@@ -78,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'conta
 
 <body>
     <script src="../js/theme.js"></script>
+    <script src="../js/voix.js"></script>
     <a href="#contenu" class="skip-link"><i class="fas fa-arrow-down"></i> Aller au contenu</a>
 
     <main id="contenu">
@@ -328,23 +329,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'conta
                 clearTimeout(el._parle);
             });
 
-            const synth = window.speechSynthesis;
-            synth.cancel();
-            if (synth.paused) synth.resume();
-            synth.cancel();
-
-            // Correctif navigateurs (Chrome) : un long énoncé peut rester bloqué ;
-            // on force un second arrêt juste après pour couper définitivement.
-            setTimeout(() => synth.cancel(), 60);
+            window.arreterVoix();
         }
 
         function parler(texte) {
             if (!texte) return;
-            couperParole();
-            const u = new SpeechSynthesisUtterance(texte);
-            u.lang = 'fr-FR';
-            u.rate = 1;
-            window.speechSynthesis.speak(u);
+            window.parlerTexte(texte);
         }
 
         // Éléments à lire au survol (repos) et au focus clavier.

@@ -46,4 +46,32 @@
         syncCheckbox(sombre);
         ecrire(sombre);
     };
+
+    // Choisit la meilleure voix française disponible sur l'appareil.
+    // Retourne null si aucune voix fr n'est trouvée (repli sur le défaut).
+    // Priorité : voix féminines françaises, en commençant par les naturelles.
+    window.choisirVoixFrancaise = function () {
+        if (!('speechSynthesis' in window)) { return null; }
+        var voix = window.speechSynthesis.getVoices().filter(function (v) {
+            return v.lang && v.lang.toLowerCase().indexOf('fr') === 0;
+        });
+        if (voix.length === 0) { return null; }
+        var feminines = [
+            'google français', 'denise', 'coralie', 'cecile', 'cecilia',
+            'hortense', 'gabrielle', 'julie', 'michelle', 'amelie',
+            'audrey', 'marie', 'virginie', 'stephanie', 'natural',
+            'neural', 'online', 'french'
+        ];
+        for (var i = 0; i < feminines.length; i++) {
+            var trouve = voix.find(function (v) {
+                return v.name.toLowerCase().indexOf(feminines[i]) !== -1;
+            });
+            if (trouve) { return trouve; }
+        }
+        return voix[0];
+    };
+
+    // Précharge les voix dès le chargement (sans ça, Chrome renvoie une
+    // liste vide au premier appel et choisit une voix robotique).
+    if ('speechSynthesis' in window) { window.speechSynthesis.getVoices(); }
 })();

@@ -15,6 +15,7 @@ session_start_secure();
 
 <body>
     <script src="js/theme.js"></script>
+    <script src="js/voix.js"></script>
     <header>
         <div class="nom">
             <img src="image/logo.jpg" alt="Logo CapJob&Help">
@@ -46,11 +47,7 @@ session_start_secure();
         value="Bienvenue sur le site CapJob and Help. Ce site a été conçu pour aider les personnes en situation d'handicap à s'intégrer dans la société. N'hésitez pas à cliquer sur le bouton suivant pour découvrir les différentes aides qu'on peut vous proposer. Ou cliquer sur le bouton espace pour aller à la page suivante.">
     <script>
         function lire() {
-            let lire = document.getElementById('lire').value;
-            let synth = window.speechSynthesis;
-            let utterance = new SpeechSynthesisUtterance(lire);
-            utterance.lang = 'fr-FR';
-            synth.speak(utterance);
+            window.parlerTexte(document.getElementById('lire').value);
         }
 
         window.addEventListener('keydown', (event) => {
